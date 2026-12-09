@@ -128,16 +128,20 @@ header{
 /* ===== christmas party feature ===== */
 .xmas{ background:var(--red); color:#fff; padding:var(--sec) 0; position:relative; overflow:hidden; }
 .xmas::before{ content:''; position:absolute; inset:0; background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.05) 2px, transparent 2px, transparent 40px); pointer-events:none; }
-.xmas-grid{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
-@media (max-width:900px){ .xmas-grid{ grid-template-columns:1fr; } }
+.xmas-recap-head{ position:relative; max-width:640px; margin:0 auto; text-align:center; }
+.xmas-recap-head .eyebrow{ justify-content:center; }
 .xmas .eyebrow{ color:#fff; opacity:.85; display:flex; align-items:center; gap:8px; }
 .xmas .eyebrow .pill{ background:#fff; color:var(--red); padding:4px 10px; border-radius:999px; font-weight:700; }
 .xmas h2{ color:#fff; font-size:clamp(40px,5.5vw,72px); margin-top:16px; }
 .xmas-details{ margin-top:20px; font-size:18px; line-height:1.6; opacity:.95; }
-.xmas-recap-videos{ display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
-.xmas-recap-videos .native-video{ flex:1 1 180px; max-width:240px; }
-.xmas .native-video .caption{ background:rgba(255,255,255,.95); }
-.xmas-ctas{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; }
+.xmas-recap-videos{ position:relative; display:flex; gap:28px; flex-wrap:wrap; justify-content:center; margin-top:52px; }
+.xmas-recap-videos .native-video{ flex:1 1 240px; max-width:320px; }
+.xmas .native-video .caption{ background:#fff; padding:16px 20px; }
+.xmas .native-video .caption .tag{ font-size:16px; }
+.xmas .native-video .caption .sub{ font-size:13px; }
+.xmas-recap-videos .native-video:first-child .caption .tag{ color:var(--teal-deep); }
+.xmas-recap-videos .native-video:last-child .caption .tag{ color:var(--red-deep); }
+.xmas-ctas{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
 .xmas .btn-primary{ background:#fff; color:var(--red); box-shadow:none; }
 .xmas .btn-outline{ border-color:#fff; color:#fff; }
 .xmas-photos{ margin-top:56px; position:relative; }
@@ -415,8 +419,8 @@ footer{ background:var(--ink); color:var(--ondark-muted); padding:72px 0 40px; }
 </section>
 
 <section class="xmas" id="christmas-party">
-  <div class="wrap xmas-grid">
-    <div data-reveal>
+  <div class="wrap">
+    <div class="xmas-recap-head" data-reveal>
       <div class="eyebrow"><span class="pill">15TH ANNUAL</span> A WRAP!</div>
       <h2>Children's<br>Christmas Party</h2>
       <div class="xmas-details">
