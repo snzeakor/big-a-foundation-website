@@ -134,10 +134,9 @@ header{
 .xmas .eyebrow .pill{ background:#fff; color:var(--red); padding:4px 10px; border-radius:999px; font-weight:700; }
 .xmas h2{ color:#fff; font-size:clamp(40px,5.5vw,72px); margin-top:16px; }
 .xmas-details{ margin-top:20px; font-size:18px; line-height:1.6; opacity:.95; }
-.xmas-countdown{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
-.xmas-countdown .unit{ background:rgba(255,255,255,.14); border-radius:16px; padding:14px 18px; min-width:76px; text-align:center; }
-.xmas-countdown .unit .n{ font-family:var(--display); font-weight:800; font-size:30px; line-height:1; }
-.xmas-countdown .unit .l{ font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; opacity:.8; margin-top:4px; }
+.xmas-recap-videos{ display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+.xmas-recap-videos .native-video{ flex:1 1 180px; max-width:240px; }
+.xmas .native-video .caption{ background:rgba(255,255,255,.95); }
 .xmas-ctas{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; }
 .xmas .btn-primary{ background:#fff; color:var(--red); box-shadow:none; }
 .xmas .btn-outline{ border-color:#fff; color:#fff; }
@@ -157,7 +156,8 @@ header{
 .video-card .caption .title{ font-family:var(--display); font-weight:800; font-size:17px; margin-top:4px; }
 .video-card .caption .sub{ font-size:12px; opacity:.85; margin-top:2px; }
 .native-video{ border-radius:24px; overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,.45); background:#000; }
-.native-video video{ width:100%; height:100%; object-fit:cover; display:block; }
+.native-video-media{ width:100%; }
+.native-video-media video{ width:100%; height:100%; object-fit:cover; display:block; }
 .native-video .caption{ padding:12px 18px; background:#fff; }
 .native-video .caption .tag{ font-family:var(--display); font-weight:800; font-size:15px; }
 .native-video .caption .sub{ font-size:12px; color:var(--muted); margin-top:2px; }
@@ -254,6 +254,13 @@ header{
 .program-region-label.africa{ color:var(--orange-deep); }
 .card{ background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 20px 50px -35px rgba(22,20,18,.25); transition:transform .3s ease, box-shadow .3s ease; }
 .card:hover{ transform:translateY(-8px) rotate(-0.6deg); box-shadow:0 30px 60px -30px rgba(22,20,18,.35); }
+
+.partners-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:18px; }
+.partner-logo{ background:var(--ink); border-radius:20px; padding:20px; height:108px; display:flex; align-items:center; justify-content:center; box-shadow:0 20px 40px -28px rgba(22,20,18,.3); transition:transform .3s ease, box-shadow .3s ease; text-decoration:none; }
+.partner-logo:hover{ transform:translateY(-6px); box-shadow:0 26px 50px -22px rgba(22,20,18,.4); }
+.partner-logo img{ max-width:100%; max-height:100%; object-fit:contain; }
+.partner-logo.text-only{ font-family:var(--display); font-weight:800; font-size:17px; color:#fff; text-align:center; line-height:1.3; flex-direction:column; gap:6px; }
+.partner-logo.text-only .sub{ font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.55); }
 .card-photo{ aspect-ratio:4/3; width:100%; }
 .card-photo img{ width:100%; height:100%; object-fit:cover; }
 .card-body{ padding:26px; }
@@ -410,29 +417,39 @@ footer{ background:var(--ink); color:var(--ondark-muted); padding:72px 0 40px; }
 <section class="xmas" id="christmas-party">
   <div class="wrap xmas-grid">
     <div data-reveal>
-      <div class="eyebrow"><span class="pill">15TH ANNUAL</span> FREE ENTRY</div>
+      <div class="eyebrow"><span class="pill">15TH ANNUAL</span> A WRAP!</div>
       <h2>Children's<br>Christmas Party</h2>
       <div class="xmas-details">
-        Sunday, December 6, 2026 · 3–7pm<br>
-        C&amp;C Ballroom Event Center, Garland, TX<br>
-        Santa, face painting, free food &amp; gifts, and lots of prizes.
-      </div>
-      <div class="xmas-countdown" id="xmas-countdown">
-        <div class="unit"><div class="n" id="cd-days">–</div><div class="l">Days</div></div>
-        <div class="unit"><div class="n" id="cd-hours">–</div><div class="l">Hours</div></div>
-        <div class="unit"><div class="n" id="cd-mins">–</div><div class="l">Minutes</div></div>
+        Sunday, December 6, 2026 · C&amp;C Ballroom Event Center, Garland, TX<br>
+        Another year of Santa, face painting, free food &amp; gifts — thank you to every family, volunteer and sponsor who made it happen.
       </div>
       <div class="xmas-ctas">
-        <a class="btn btn-primary" href="https://www.instagram.com/bigafoundation/" target="_blank" rel="noopener">Get updates on Instagram →</a>
-        <a class="btn btn-outline" href="#volunteer">Volunteer at the party</a>
+        <a class="btn btn-primary" href="https://www.instagram.com/bigafoundation/" target="_blank" rel="noopener">See more on Instagram →</a>
+        <a class="btn btn-outline" href="#volunteer">Volunteer next year</a>
       </div>
     </div>
-    <div class="video-card" data-reveal data-delay="150" style="cursor:default;">
-      <img src="assets/photos/xmas-promo-photo.jpg" alt="Big A Foundation Children's Christmas Party">
-      <div class="caption">
-        <div class="tag">15th Annual</div>
-        <div class="title">Free Children's Christmas Party</div>
-        <div class="sub">Dec 6, 2026 · Garland, TX</div>
+    <div class="xmas-recap-videos" data-reveal data-delay="150">
+      <div class="native-video">
+        <div class="native-video-media" style="aspect-ratio:9/16;">
+          <video controls playsinline preload="metadata" poster="assets/photos/xmas-2026-thanks-poster.jpg">
+            <source src="assets/videos/xmas-2026-thanks.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="caption">
+          <div class="tag">Thank You, DFW</div>
+          <div class="sub">A message from our founders</div>
+        </div>
+      </div>
+      <div class="native-video">
+        <div class="native-video-media" style="aspect-ratio:9/16;">
+          <video controls playsinline preload="metadata" poster="assets/photos/xmas-2026-santas-shop-poster.jpg">
+            <source src="assets/videos/xmas-2026-santas-shop.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="caption">
+          <div class="tag">Santa's Toy Shop</div>
+          <div class="sub">Every child leaves with a gift</div>
+        </div>
       </div>
     </div>
   </div>
@@ -464,6 +481,37 @@ footer{ background:var(--ink); color:var(--ondark-muted); padding:72px 0 40px; }
           <img src="assets/photos/xmas-gallery/xmas-23.jpg" alt="Big A Foundation Children's Christmas Party photo 23" loading="lazy">
           <img src="assets/photos/xmas-gallery/xmas-24.jpg" alt="Big A Foundation Children's Christmas Party photo 24" loading="lazy">
     </div>
+  </div>
+</section>
+
+<section class="section wrap" id="partners">
+  <div class="section-head" data-reveal>
+    <div class="eyebrow" style="color:var(--red-deep)">WITH GRATITUDE</div>
+    <h2>Our partners &amp; sponsors.</h2>
+    <p style="margin-top:16px; color:var(--muted2); font-size:17px; max-width:560px;">The Children's Christmas Party and so much of what we do wouldn't be possible without the local businesses who show up for DFW families year after year.</p>
+  </div>
+  <div class="partners-grid" data-reveal data-delay="80">
+    <a class="partner-logo" href="https://www.raisingcanes.com/" target="_blank" rel="noopener" aria-label="Raising Cane's">
+      <img src="assets/logos/canes.svg" alt="Raising Cane's Chicken Fingers" loading="lazy">
+    </a>
+    <a class="partner-logo" href="https://perryssteakhouse.com/" target="_blank" rel="noopener" aria-label="Perry's Steakhouse &amp; Grille">
+      <img src="assets/logos/perrys.svg" alt="Perry's Steakhouse &amp; Grille" loading="lazy">
+    </a>
+    <a class="partner-logo" href="https://www.pizzahut.com/" target="_blank" rel="noopener" aria-label="Pizza Hut">
+      <img src="assets/logos/pizzahut.svg" alt="Pizza Hut" loading="lazy">
+    </a>
+    <a class="partner-logo" href="https://www.marcos.com/" target="_blank" rel="noopener" aria-label="Marco's Pizza">
+      <img src="assets/logos/marcos-pizza.svg" alt="Marco's Pizza" loading="lazy">
+    </a>
+    <a class="partner-logo" href="https://www.ozarkawater.com/" target="_blank" rel="noopener" aria-label="Ozarka">
+      <img src="assets/logos/ozarka.png" alt="Ozarka Spring Water" loading="lazy">
+    </a>
+    <a class="partner-logo" href="https://www.axxess.com/" target="_blank" rel="noopener" aria-label="Axxess">
+      <img src="assets/logos/axxess.svg" alt="Axxess" loading="lazy">
+    </a>
+    <a class="partner-logo text-only" href="http://www.hobbycrafters.org/" target="_blank" rel="noopener">
+      Hobby Crafters<span class="sub">Toys for Kids &middot; Garland, TX</span>
+    </a>
   </div>
 </section>
 
@@ -635,10 +683,12 @@ footer{ background:var(--ink); color:var(--ondark-muted); padding:72px 0 40px; }
       <h3 style="font-size:clamp(24px,3vw,32px); margin-top:10px; font-weight:800;">We care, wherever that takes us.</h3>
       <p style="margin-top:12px; color:var(--muted2); font-size:16px; max-width:480px;">Since our earliest days, that's been the whole idea — show up for the people in front of you, whether that's a family in DFW or a child across the Atlantic. It's the thread running through every program, every party, every trip to Nigeria.</p>
     </div>
-    <div class="native-video" style="aspect-ratio:1/1; max-width:420px;">
-      <video controls playsinline preload="metadata" poster="assets/photos/wecare-video.jpg">
-        <source src="assets/videos/wecare.mp4" type="video/mp4">
-      </video>
+    <div class="native-video" style="max-width:420px;">
+      <div class="native-video-media" style="aspect-ratio:1/1;">
+        <video controls playsinline preload="metadata" poster="assets/photos/wecare-video.jpg">
+          <source src="assets/videos/wecare.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="caption">
         <div class="tag">#WeCare</div>
         <div class="sub">@bigafoundation</div>
@@ -1105,21 +1155,6 @@ footer{ background:var(--ink); color:var(--ondark-muted); padding:72px 0 40px; }
       });
     });
   }
-
-  // christmas party countdown
-  var xmasTarget = new Date('2026-12-06T15:00:00-06:00').getTime();
-  function updateCountdown(){
-    var diff = xmasTarget - Date.now();
-    var d = document.getElementById('cd-days'), h = document.getElementById('cd-hours'), m = document.getElementById('cd-mins');
-    if(!d) return;
-    if(diff <= 0){ d.textContent = '0'; h.textContent = '0'; m.textContent = '0'; return; }
-    var days = Math.floor(diff / 86400000);
-    var hours = Math.floor((diff % 86400000) / 3600000);
-    var mins = Math.floor((diff % 3600000) / 60000);
-    d.textContent = days; h.textContent = hours; m.textContent = mins;
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 60000);
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
